@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Arena - Kyrgyzstan Facts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Quiz Arena</h1>
+  <p class="sub">How well do you know Kyrgyzstan?</p>
+</header>
+
+<main>
+  <!-- status messages: loading / empty / error / success -->
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <!-- Start screen -->
+  <section id="screen-start" class="card hidden">
+    <h2>Start a game</h2>
+    <p>8 questions, 20 seconds each. You have 2 lives: the second wrong answer ends the game.</p>
+    <label for="nickname">Your nickname</label>
+    <input id="nickname" type="text" maxlength="20" autocomplete="off" placeholder="For example: Manaschi">
+    <p id="nick-error" class="field-error" role="alert"></p>
+    <button id="btn-start" class="btn">Start game</button>
+  </section>
+
+  <!-- Game screen -->
+  <section id="screen-game" class="card hidden">
+    <div class="hud">
+      <span id="hud-q">Question 1 / 8</span>
+      <span id="hud-lives" aria-label="Lives"></span>
+      <span id="hud-score">Score: 0</span>
+    </div>
+    <div class="timer"><div id="timer-bar" class="timer-bar"></div></div>
+    <p id="timer-text" class="timer-text">20 s</p>
+    <h2 id="question-text"></h2>
+    <div id="options" class="options"></div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- Result screen -->
+  <section id="screen-result" class="card hidden">
+    <h2 id="result-title">Game over</h2>
+    <p id="result-text"></p>
+    <p id="save-status" class="status-inline" role="status" aria-live="polite"></p>
+    <button id="btn-again" class="btn">Play again</button>
+  </section>
+
+  <!-- Leaderboard -->
+  <section id="screen-board" class="card">
+    <h2>Top 10</h2>
+    <p id="board-status" class="status-inline" role="status" aria-live="polite"></p>
+    <ol id="board-list" class="board"></ol>
+    <button id="btn-refresh" class="btn btn-light">Refresh</button>
+  </section>
+</main>
+
+<footer>Quiz Arena &middot; made by Akylbek Abdunapiev</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
