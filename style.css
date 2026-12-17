@@ -1,0 +1,121 @@
+/* Theme: Kyrgyz Ethno - cream, red, gold */
+:root {
+  --cream: #f6ecd6;
+  --paper: #fffaf0;
+  --red: #b3261e;
+  --red-dark: #8a1b15;
+  --gold: #c9961a;
+  --brown: #3b2a1a;
+  --green: #2e7d32;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--cream);
+  color: var(--brown);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.top {
+  background: var(--red);
+  color: var(--cream);
+  text-align: center;
+  padding: 1.2rem 1rem 1rem;
+  border-bottom: 6px double var(--gold);
+}
+.top h1 { margin: 0; font-size: 2rem; letter-spacing: 1px; }
+.sub { margin: .2rem 0 0; color: #f3d98b; }
+main { width: 100%; max-width: 640px; margin: 0 auto; padding: 1rem; flex: 1; }
+
+.card {
+  background: var(--paper);
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  padding: 1.1rem;
+  margin-bottom: 1rem;
+  /* ethno edge: red band on the left */
+  border-left: 8px solid var(--red);
+}
+.card h2 { margin-top: 0; color: var(--red-dark); }
+.hidden { display: none !important; }
+
+label { display: block; font-weight: bold; margin: .8rem 0 .3rem; }
+input[type="text"] {
+  width: 100%;
+  padding: .7rem;
+  font-size: 1rem;
+  border: 2px solid var(--brown);
+  border-radius: 4px;
+  background: #fff;
+  font-family: inherit;
+}
+input:focus, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.field-error { color: var(--red); min-height: 1.2em; margin: .3rem 0; }
+
+.btn {
+  background: var(--red);
+  color: var(--cream);
+  border: 2px solid var(--gold);
+  padding: .8rem 1.4rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border-radius: 4px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.btn:hover { background: var(--red-dark); }
+.btn-light { background: var(--paper); color: var(--red-dark); border-color: var(--red); }
+.btn-light:hover { background: var(--cream); }
+
+.hud { display: flex; justify-content: space-between; gap: .5rem; font-weight: bold; flex-wrap: wrap; }
+#hud-lives { color: var(--red); font-size: 1.3rem; }
+.timer { height: 10px; background: #e6d7b0; border-radius: 5px; overflow: hidden; margin-top: .6rem; }
+.timer-bar { height: 100%; width: 100%; background: var(--gold); transition: width 1s linear; }
+.timer-bar.low { background: var(--red); }
+.timer-text { text-align: right; margin: .2rem 0 .6rem; font-size: .9rem; }
+
+.options { display: grid; gap: .6rem; }
+.option {
+  text-align: left;
+  padding: .8rem;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--brown);
+  border: 2px solid var(--brown);
+  border-radius: 4px;
+  cursor: pointer;
+  min-height: 48px;
+}
+.option:hover:not(:disabled) { border-color: var(--red); background: var(--cream); }
+.option.right { background: #d6efd8; border-color: var(--green); }
+.option.wrong { background: #f8d4d1; border-color: var(--red); }
+.option:disabled { cursor: default; }
+.feedback { min-height: 1.5em; font-weight: bold; margin-bottom: 0; }
+
+.status { text-align: center; padding: .8rem; border-radius: 4px; margin-bottom: 1rem; }
+.status:empty { display: none; }
+.status.loading { background: #fdf0c8; border: 1px solid var(--gold); }
+.status.error { background: #f8d4d1; border: 1px solid var(--red); color: var(--red-dark); }
+.status.empty { background: #fdf0c8; border: 1px solid var(--gold); }
+.status-inline { min-height: 1.3em; }
+.status-inline.error { color: var(--red); }
+.status-inline.success { color: var(--green); font-weight: bold; }
+
+.board { padding-left: 1.6rem; margin: 0 0 1rem; }
+.board li { padding: .35rem 0; border-bottom: 1px dotted var(--gold); }
+.board li span.pts { float: right; font-weight: bold; color: var(--red-dark); }
+.board li.me { background: #fdf0c8; }
+
+footer { text-align: center; padding: 1rem; background: var(--brown); color: var(--cream); border-top: 4px solid var(--gold); }
+
+@media (min-width: 700px) {
+  .options { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timer-bar { transition: none; }
+}
+
