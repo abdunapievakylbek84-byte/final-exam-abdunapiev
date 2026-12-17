@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-tests - Quiz Arena</title>
+<style>
+  body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; background: #f6ecd6; color: #3b2a1a; }
+  .pass { color: #1b6b2f; } .fail { color: #b3261e; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Self-tests</h1>
+<ul id="out"></ul>
+<p id="summary"></p>
+<footer>Akylbek Abdunapiev</footer>
+<script src="logic.js"></script>
+<script>
+const results = [];
+function test(name, fn) {
+  try { fn(); results.push([name, true]); }
+  catch (e) { results.push([name, false, e.message]); }
+}
+function assertEqual(a, b) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error('expected ' + JSON.stringify(b) + ' got ' + JSON.stringify(a)); }
+
+test('1. right answer gives 10 points', () => {
+  const g = new QuizGame();
+  assertEqual(g.answer(true).gained, 10);
+  assertEqual(g.score, 10);
+});
+test('2. 3 right in a row gives +5 bonus (total 35)', () => {
+  const g = new QuizGame();
+  g.answer(true); g.answer(true);
+  const r = g.answer(true);
+  assertEqual(r.bonus, true);
+  assertEqual(g.score, 35);
+});
+test('3. wrong answer resets streak and costs a life', () => {
+  const g = new QuizGame();
+  g.answer(true); g.answer(true); g.answer(false);
+  assertEqual(g.streak, 0);
+  assertEqual(g.lives, 1);
+  assertEqual(g.over, false);
+});
+test('4. second wrong answer ends the game (2 lives rule)', () => {
+  const g = new QuizGame();
+  g.answer(false);
+  const r = g.answer(false);
+  assertEqual(r.over, true);
+  assertEqual(g.lives, 0);
+});
+test('5. game ends after 8 questions, max score is 90', () => {
+  const g = new QuizGame();
+  for (let i = 0; i < 8; i++) g.answer(true);
+  assertEqual(g.over, true);
+  assertEqual(g.score, 90);
+});
+test('6. topScores sorts and keeps only 10', () => {
+  const rows = Array.from({ length: 15 }, (_, i) => ({ nickname: 'p' + i, score: i * 5 }));
+  const top = topScores(rows);
+  assertEqual(top.length, 10);
+  assertEqual(top[0].score, 70);
+});
+test('7. shuffle keeps all items; nickname validation works', () => {
+  assertEqual(shuffle([1, 2, 3, 4, 5]).sort(), [1, 2, 3, 4, 5]);
+  assertEqual(validateNickname(' A ').ok, false);
+  assertEqual(validateNickname(' Akylbek ').value, 'Akylbek');
+});
+
+const out = document.getElementById('out');
+results.forEach(([name, ok, msg]) => {
+  const li = document.createElement('li');
+  li.className = ok ? 'pass' : 'fail';
+  li.textContent = (ok ? 'PASS: ' : 'FAIL: ') + name + (msg ? ' (' + msg + ')' : '');
+  out.appendChild(li);
+});
+const passed = results.filter(r => r[1]).length;
+document.getElementById('summary').textContent = passed + ' / ' + results.length + ' tests passed';
+</script>
+</body>
+</html>
